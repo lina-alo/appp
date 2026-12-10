@@ -1,11 +1,19 @@
-# First AI Project 🤖
+# AI Question API 🤖
 
-A simple Python project that connects to Google's Gemini AI model securely.
+FastAPI-based REST API that answers questions using Google's Gemini AI model.
 
 ## Features
 - Secure API key management using `.env` files
-- First successful AI API call
-- Clean project structure with Git version control
+- Input validation with Pydantic
+- Structured JSON responses
+- Interactive API documentation (Swagger UI)
+
+## Tech Stack
+- Python 3.14
+- FastAPI
+- Pydantic
+- Google Gemini API
+- Uvicorn (ASGI server)
 
 ## Setup Instructions
 

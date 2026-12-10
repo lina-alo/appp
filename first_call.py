@@ -25,3 +25,6 @@ response = client.models.generate_content(
 # 6. طباعة الرد النصي من النموذج
 print("🤖 رد Gemini:")
 print(response.text)
+
+
+
