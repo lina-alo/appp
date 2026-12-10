@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار CORS</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        #result { background: #f0f0f0; padding: 15px; border-radius: 8px; margin-top: 20px; white-space: pre-wrap; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🧪 اختبار CORS مع AI API</h1>
+    <button onclick="testAPI()">إرسال سؤال إلى Gemini</button>
+    <div id="result">اضغط الزر أعلاه لبدء الاختبار...</div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = '⏳ جاري الاتصال...';
+            
+            try {
+                const response = await fetch("http://127.0.0.1:8000/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        question: "ما هو CORS؟",
+                        max_length: 500
+                    })
+                });
+                
+                const data = await response.json();
+                resultDiv.textContent = '✅ نجاح!\n\n' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = '❌ فشل: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
